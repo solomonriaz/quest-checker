@@ -1,0 +1,51 @@
+{
+  "start": {
+    "coins": 3,
+    "rope": false,
+    "lantern": false,
+    "bell": false,
+    "widow": "waiting",
+    "ferryman_owes_you": false
+  },
+  "steps": {
+    "buy a rope": {
+      "needs": ["coins >= 2", "not rope"],
+      "does": ["coins -= 2", "rope = true"]
+    },
+    "buy a lantern": {
+      "needs": ["coins >= 2", "not lantern"],
+      "does": ["coins -= 2", "lantern = true"]
+    },
+    "give the ferryman your rope": {
+      "once": true,
+      "needs": ["rope"],
+      "does": ["rope = false", "coins += 2", "ferryman_owes_you = true"]
+    },
+    "fish at night": {
+      "once": true,
+      "needs": ["lantern"],
+      "does": ["coins += 2"]
+    },
+    "raise the bell from the lake": {
+      "needs": ["rope", "lantern", "not bell"],
+      "does": ["bell = true", "rope = false"]
+    },
+    "tell the widow her son rang it": {
+      "needs": ["bell", "widow == waiting"],
+      "does": ["widow = knows"]
+    },
+    "lie to the widow": {
+      "needs": ["bell", "widow == waiting"],
+      "does": ["widow = lied to"]
+    },
+    "ask the ferryman for the truth": {
+      "needs": ["ferryman_owes_you", "widow == suspicious"],
+      "does": ["widow = knows"]
+    }
+  },
+  "endings": {
+    "the bell rings again": { "needs": ["bell", "widow == knows"] },
+    "the bell is sold": { "needs": ["bell", "widow == lied to", "coins >= 1"] },
+    "nobody ever finds out": { "needs": ["not bell", "widow == lied to"] }
+  }
+}

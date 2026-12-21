@@ -1,0 +1,15 @@
+{
+  "quests": 400,
+  "quests_with_a_fatal_step": 112,
+  "fatal_steps": 396,
+  "missed_by_random_players": {
+    "10": 210,
+    "100": 102,
+    "1000": 57
+  },
+  "bell_share_of_random_players_stuck": 0.25,
+  "largest_quest": {
+    "situations": 23906,
+    "seconds": 0.91
+  }
+}
