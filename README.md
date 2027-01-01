@@ -1,6 +1,6 @@
-# questproof
+# quest-checker
 
-[![tests](https://github.com/solomonriaz/questproof/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/questproof/actions/workflows/tests.yml)
+[![tests](https://github.com/solomonriaz/quest-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/quest-checker/actions/workflows/tests.yml)
 
 Finds every way a player can get stuck in a branching quest, with the shortest
 way to get there. It also finds steps and endings that can never happen.
@@ -82,7 +82,7 @@ the quest was meant to be played.
 ## Run it
 
 ```bash
-pip install git+https://github.com/solomonriaz/questproof
+pip install git+https://github.com/solomonriaz/quest-checker
 questproof my_quest.json   # exits with 1 if it finds a problem
 ```
 
